@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dennis Wambua Sikuku | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080d;
+      --surface: #0e1118;
+      --surface2: #141720;
+      --border: rgba(255,255,255,0.06);
+      --accent: #5eead4;
+      --accent2: #818cf8;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --glow: rgba(94, 234, 212, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px clamp(24px, 8vw, 120px);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(94,234,212,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(129,140,248,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .header-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
+
+    .header-tag::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(42px, 7vw, 88px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.25s forwards;
+    }
+
+    h1 span {
+      display: block;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .header-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.55s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07080d;
+    }
+
+    .btn-primary:hover {
+      background: #99f6e4;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(94,234,212,0.25);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: clamp(24px, 8vw, 120px);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollAnim {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: clamp(40px, 8vw, 80px) clamp(24px, 5vw, 40px);
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    .about-text {
+      grid-column: 1 / -1;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 300;
+      color: #c4c9d4;
+      line-height: 1.8;
+      max-width: 620px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(94,234,212,0.2);
+      transform: translateY(-2px);
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── SKILLS ── */
+    .skills-section { margin-bottom: 80px; }
+
+    .skill-group {
+      margin-bottom: 32px;
+    }
+
+    .skill-group-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 400;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      border-color: rgba(94,234,212,0.3);
+      background: rgba(94,234,212,0.06);
+      color: var(--accent);
+    }
+
+    .pill.highlight {
+      border-color: rgba(94,234,212,0.25);
+      background: rgba(94,234,212,0.06);
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-section { margin-bottom: 80px; }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(94,234,212,0.15);
+      background: var(--surface2);
+      transform: translateX(4px);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    .project-badge {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── LINKS / CONTACT ── */
+    .links-section { margin-bottom: 80px; }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s;
+      group: true;
+    }
+
+    .link-row:first-of-type { border-top: 1px solid var(--border); }
+
+    .link-row:hover { color: var(--accent); }
+
+    .link-row:hover .link-arrow { transform: translate(3px, -3px); }
+
+    .link-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .link-info { flex: 1; }
+    .link-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; }
+    .link-handle { font-size: 13px; color: var(--muted); font-weight: 300; }
+
+    .link-arrow {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px clamp(24px, 8vw, 120px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-tag">Portfolio · 2026</div>
+  <h1>Dennis<br><span>Wambua Sikuku</span></h1>
+  <p class="header-sub">Computer Science student at Murang'a University of Technology — building real-world digital solutions.</p>
+  <div class="header-cta">
+    <a href="mailto:fobbydennis@gmail.com" class="btn btn-primary">Get in touch ↗</a>
+    <a href="https://www.linkedin.com/in/dennis-sikuku-767556399" target="_blank" class="btn btn-ghost">LinkedIn</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- ABOUT -->
+  <div class="section-label">About</div>
+  <div class="about-grid fade-in">
+    <p class="about-text">
+      I'm a Computer Science student with a strong interest in software development, 
+      problem-solving, and building tools that make a difference. Currently sharpening 
+      my skills in web technologies and exploring AI.
+    </p>
+    <div class="stat-card">
+      <div class="stat-num">CS</div>
+      <div class="stat-label">Computer Science · Murang'a University of Technology</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Curiosity about software, AI & digital solutions</div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="skills-section fade-in">
+    <div class="section-label">Skills</div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Technical</div>
+      <div class="skill-pills">
+        <span class="pill highlight">HTML</span>
+        <span class="pill highlight">CSS</span>
+        <span class="pill">Problem Solving</span>
+        <span class="pill">Software Development</span>
+        <span class="pill">AI (Learning)</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Creative</div>
+      <div class="skill-pills">
+        <span class="pill">Graphic Design</span>
+        <span class="pill">Photopea</span>
+        <span class="pill">Video Editing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="projects-section fade-in">
+    <div class="section-label">Projects</div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-name">Portfolio Websites</div>
+        <div class="project-desc">Beginner portfolio pages exploring HTML & CSS layouts.</div>
+      </div>
+      <span class="project-badge">Web</span>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-name">Practice Coding Projects</div>
+        <div class="project-desc">Hands-on exercises in software fundamentals — more coming soon.</div>
+      </div>
+      <span class="project-badge">In Progress</span>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-name">Video Editing Samples</div>
+        <div class="project-desc">Creative video work available on request.</div>
+      </div>
+      <span class="project-badge">On Request</span>
+    </div>
+  </div>
+
+  <!-- LINKS -->
+  <div class="links-section fade-in">
+    <div class="section-label">Connect</div>
+
+    <a class="link-row" href="https://www.linkedin.com/in/dennis-sikuku-767556399" target="_blank">
+      <div class="link-icon">in</div>
+      <div class="link-info">
+        <div class="link-name">LinkedIn</div>
+        <div class="link-handle">dennis-sikuku-767556399</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-row" href="https://www.chess.com/member/FobbyDWS" target="_blank">
+      <div class="link-icon">♟</div>
+      <div class="link-info">
+        <div class="link-name">Chess.com</div>
+        <div class="link-handle">FobbyDWS</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+
+    <a class="link-row" href="mailto:fobbydennis@gmail.com">
+      <div class="link-icon">✉</div>
+      <div class="link-info">
+        <div class="link-name">Email</div>
+        <div class="link-handle">fobbydennis@gmail.com</div>
+      </div>
+      <span class="link-arrow">↗</span>
+    </a>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-name">Dennis Wambua Sikuku</span>
+  <span class="footer-copy">© 2026 — Built with code & curiosity</span>
+</footer>
+
+<script>
+  // Scroll-triggered fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
